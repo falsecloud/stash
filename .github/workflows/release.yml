@@ -1,0 +1,27 @@
+name: Release APK
+
+# Push a tag like v1.0 and this attaches the debug APK to the release.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the built APK
+        run: curl -fsSL -o stash-debug.apk "$APK_URL"
+        env:
+          APK_URL: https://stash-download-dv68gy.freebuff.site/stash-debug.apk
+
+      - name: Create the release and attach the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --title "Stash ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" stash-debug.apk --clobber

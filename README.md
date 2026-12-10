@@ -13,10 +13,11 @@ Kotlin, Jetpack Compose, Material 3, dark theme. One activity, one ViewModel.
 
 ## Download
 
-Debug APK: [stash-debug.apk](https://stash-download-dv68gy.freebuff.site)
+Debug APK: [Releases](https://github.com/falsecloud/stash/releases/latest), or
+the [download page](https://stash-download-dv68gy.freebuff.site).
 
-Open that page on the phone, tap the button, and allow installs from the
-browser when Android asks. Android 8.0 (API 26) or newer.
+Open the APK on the phone, allow installs from the browser when Android asks,
+and tap install. Android 8.0 (API 26) or newer.
 
 ## What it does
 
