@@ -19,7 +19,7 @@ const CATEGORIES = [
   "other",
 ];
 
-const SYSTEM = `You sort saved Instagram posts into one category.
+const SYSTEM = `You sort saved social media posts and videos into one category.
 Reply with exactly one lowercase word from this list and nothing else:
 recipes, fitness, travel, fashion, tech, memes, ideas, other.
 If you are not sure, reply other.`;

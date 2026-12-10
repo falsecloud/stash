@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.stash"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     buildTypes {
@@ -70,6 +70,6 @@ dependencies {
 
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
-    // Thumbnails from Instagram's oEmbed response.
+    // Thumbnails from the oEmbed responses.
     implementation("io.coil-kt:coil-compose:2.6.0")
 }

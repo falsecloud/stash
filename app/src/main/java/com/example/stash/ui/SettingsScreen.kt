@@ -208,7 +208,7 @@ fun SettingsScreen(settings: Settings, onBack: () -> Unit) {
         Spacer(Modifier.height(44.dp))
 
         Text(
-            text = "Stash 1.0  ·  links only, never your Instagram login",
+            text = "Stash 1.1  ·  links only, never your logins",
             style = MaterialTheme.typography.labelSmall,
             color = Muted.copy(alpha = 0.7f),
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)

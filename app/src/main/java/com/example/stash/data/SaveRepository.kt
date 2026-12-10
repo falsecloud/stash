@@ -1,11 +1,20 @@
 package com.example.stash.data
 
 import com.example.stash.net.AiCategorizer
-import com.example.stash.net.InstagramOEmbed
+import com.example.stash.net.OEmbed
 import kotlinx.coroutines.flow.Flow
 
 private val URL_IN_TEXT = Regex("""https?://\S+""", RegexOption.IGNORE_CASE)
-private val SHARE_PREFIX = Regex("""^.{0,40}\son\sInstagram:\s*""", RegexOption.IGNORE_CASE)
+
+// Share sheets add their own text, e.g. "someone on Instagram:" or "TikTok:".
+private val SHARE_PREFIX = Regex(
+    """^.{0,60}\s(?:on|from)\s(?:Instagram|Threads|YouTube|TikTok|X|Twitter|Reddit|Pinterest|Facebook|Vimeo):\s*""",
+    RegexOption.IGNORE_CASE
+)
+private val APP_LABEL = Regex(
+    """^(?:Instagram|Threads|YouTube|TikTok|X|Twitter|Reddit|Pinterest|Facebook|Vimeo)\s*[:\-–]\s*""",
+    RegexOption.IGNORE_CASE
+)
 private val WHITESPACE = Regex("""\s+""")
 
 class SaveRepository(
@@ -31,7 +40,7 @@ class SaveRepository(
             Save(url = url, caption = sharedCaption, category = keywordCategory)
         )
 
-        val meta = InstagramOEmbed.fetch(url)
+        val meta = OEmbed.fetch(url)
         val caption = meta?.caption?.takeIf { it.isNotBlank() } ?: sharedCaption
         var category = keywordCategory
 
@@ -51,11 +60,12 @@ class SaveRepository(
 
     suspend fun delete(id: Long) = dao.delete(id)
 
-    /** Removes links, quotes and Instagram's "someone on Instagram:" prefix. */
+    /** Removes links, quotes and the "someone on Instagram:" style prefix. */
     private fun cleanCaption(text: String, url: String): String {
         var value = text.replace(url, " ")
         value = URL_IN_TEXT.replace(value, " ")
         value = SHARE_PREFIX.replace(value, " ")
+        value = APP_LABEL.replace(value, " ")
         value = value.replace(WHITESPACE, " ").trim()
         return value.trim('"', '\'', ' ', '.', ':', '-').take(220).trim()
     }

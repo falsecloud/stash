@@ -22,7 +22,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Shows up in the share sheet for text links, e.g. from Instagram. -->
+            <!-- Shows up in the share sheet for text links from Instagram, YouTube,
+                 TikTok, X, Reddit, Pinterest, Facebook, Threads and Vimeo. -->
             <intent-filter android:label="Stash">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

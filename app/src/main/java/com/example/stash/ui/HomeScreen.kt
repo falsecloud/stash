@@ -66,6 +66,7 @@ import com.example.stash.ui.theme.Muted
 import com.example.stash.ui.theme.Panel
 import com.example.stash.ui.theme.Paper
 import com.example.stash.ui.theme.Sand
+import com.example.stash.util.Platform
 import com.example.stash.util.openLink
 import com.example.stash.util.shortLink
 import java.util.concurrent.TimeUnit
@@ -316,17 +317,17 @@ private fun SaveRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CategoryPill(save.category, onCategory)
                 Text(
-                    text = "·  ${age(save.createdAt)}",
+                    text = buildString {
+                        append("·  ").append(Platform.of(save.url).label)
+                        append("  ·  ").append(age(save.createdAt))
+                        if (save.status == Status.DONE) append("  ·  done")
+                    },
                     style = MaterialTheme.typography.labelSmall,
-                    color = Muted
+                    color = Muted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false)
                 )
-                if (save.status == Status.DONE) {
-                    Text(
-                        text = "·  done",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Muted
-                    )
-                }
             }
         }
 
@@ -476,7 +477,7 @@ private fun EmptyState(hasSaves: Boolean) {
             text = if (hasSaves) {
                 "Try another filter, or share something new."
             } else {
-                "Open Instagram, tap Share on a post, and pick Stash. It saves itself and sends you back."
+                "Open Instagram, YouTube, TikTok or any other app, tap Share, and pick Stash. It saves itself and sends you back."
             },
             style = MaterialTheme.typography.bodySmall,
             color = Muted,

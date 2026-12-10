@@ -1,13 +1,14 @@
 # Stash
 
-An Android app for the Instagram posts you save and then forget.
+An Android app for the links you save and then forget.
 
-You share a post from Instagram to **Stash**. It saves the link, gives it a
-category, and later reminds you about the saves you never opened.
+You share a post or video from Instagram, YouTube, TikTok, X, Reddit,
+Pinterest, Facebook, Threads or Vimeo to **Stash**. It saves the link, gives it
+a category, and later reminds you about the saves you never opened.
 
-Stash does not log in to Instagram and does not scrape it. Links come in only
-through the Android share sheet. Everything stays on the phone in a local
-database. No account, no analytics, no server of ours.
+Stash does not log in to any of these sites and does not scrape them. Links come
+in only through the Android share sheet. Everything stays on the phone in a
+local database. No account, no analytics, no server of ours.
 
 Kotlin, Jetpack Compose, Material 3, dark theme. One activity, one ViewModel.
 
@@ -21,17 +22,30 @@ and tap install. Android 8.0 (API 26) or newer.
 
 ## What it does
 
-- **Save from the share sheet.** Share a post from Instagram and pick Stash.
+- **Save from the share sheet.** Share a link from any app and pick Stash.
   The link saves, a short toast confirms it, and the share screen closes so you
-  land back in Instagram.
+  land back in the app you came from.
 - **Home list.** Saves show as compact rows with a thumbnail, a category pill,
-  the caption and the age. Filter with the category chips.
+  the caption, the site and the age. Filter with the category chips.
 - **Resurface.** A small strip at the top holds the three oldest saves you never
   opened. Tap one to open the post.
-- **Actions.** Tap a row to open the link in Instagram. Tap the pill to change
-  the category. The `⋮` menu marks a save done or deletes it.
+- **Actions.** Tap a row to open the link in the app for that site, or in the
+  browser when the app is not installed. Tap the pill to change the category.
+  The `⋮` menu marks a save done or deletes it.
 - **Reminders.** WorkManager posts "3 saves you forgot about" at the time and
   frequency you pick. Tapping the notification opens the Resurface strip.
+
+## Supported sites
+
+| Site | Caption and thumbnail |
+| --- | --- |
+| Instagram, YouTube, TikTok, Reddit, Pinterest, Vimeo | yes, from the site's public oEmbed |
+| X, Threads, Facebook | no, the shared text stays as the caption |
+| anything else | no, the link still saves and opens |
+
+Stash reads the site from the link, not from the share sheet, so it works with
+web links too (`youtube.com`, `m.youtube.com`, `youtu.be`, short TikTok links,
+`redd.it`, `pin.it` and so on).
 
 ## Build
 
@@ -74,11 +88,12 @@ app/src/main/java/com/example/stash/
   data/Categorizer.kt    categorize(caption, url) with keyword rules
   data/SaveRepository.kt save, dedupe, enrich from oEmbed, optional AI
   data/Settings.kt       reminder time and days, worker URL, AI switch
-  net/InstagramOEmbed.kt caption and thumbnail lookup
+  net/OEmbed.kt          caption and thumbnail lookup per site
   net/AiCategorizer.kt   calls the optional worker
   ui/                    Home, Settings, theme, ViewModel
   reminder/              WorkManager worker, channel, scheduling
   util/Links.kt          extractUrl, openLink
+  util/Platforms.kt      the sites Stash knows: hosts, labels, app packages
 worker/                  Cloudflare Worker for the optional AI category
 download-site/           the small static page that serves the APK
 ```
@@ -88,10 +103,12 @@ Categories: `recipes`, `fitness`, `travel`, `fashion`, `tech`, `memes`,
 
 ## Captions and thumbnails
 
-`InstagramOEmbed` asks `instagram.com/api/v1/oembed/` for the caption and
-thumbnail right after a save. That endpoint is not an official public API, so it
-can fail or stop working. When it does, the save keeps its bare link and
-nothing breaks.
+`OEmbed` asks the site's public oEmbed endpoint for the caption and thumbnail
+right after a save: `instagram.com/api/v1/oembed/` (unofficial),
+`youtube.com/oembed`, `tiktok.com/oembed`, `reddit.com/oembed`,
+`pinterest.com/oembed.json` and `vimeo.com/api/oembed.json`. No key is used.
+These endpoints can fail, rate limit or change. When they do, the save keeps the
+shared text and nothing breaks.
 
 ## Optional AI categories
 
@@ -125,7 +142,10 @@ approximate. Android 13+ asks for notification permission on first launch.
 - The oEmbed endpoint is unofficial and may stop working.
 - Reminders are best effort, not exact.
 - One phone, one user. There is no sync and no backup.
-- Not affiliated with Instagram or Meta.
+- X, Threads and Facebook have no public oEmbed, so those saves have no
+  thumbnail unless the site appears in the shared text.
+- Not affiliated with Instagram, YouTube, TikTok, X, Reddit, Pinterest,
+  Facebook, Threads or Vimeo.
 
 ## Download page
 
