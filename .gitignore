@@ -1,0 +1,57 @@
+# Build output
+build/
+app/build/
+captures/
+.cxx/
+*.hprof
+
+# Gradle
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local machine config
+local.properties
+gradle-app.setting
+.gradletasknamecache
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.fleet/
+.vscode/
+
+# Signing
+*.jks
+*.keystore
+!debug.keystore
+signing.properties
+
+# Output files in app/
+app/release/
+app/debug/
+output.json
+
+# APKs are built, not stored
+*.apk
+*.aab
+download-site/assets/stash-debug.apk
+
+# Worker
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
+worker/dist/
+
+# Secrets and logs
+.env
+.env.*
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# OS noise
+.DS_Store
+Thumbs.db
